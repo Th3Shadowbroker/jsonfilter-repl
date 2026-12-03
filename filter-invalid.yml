@@ -1,0 +1,5 @@
+advancedSelectionFilter:
+  and:
+    - invalid:
+        field: "hello"
+        value: "world"

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/telekom/JSON-Filter/json-filter.schema.json",
+  "title": "JSON Filter",
+  "description": "A root operator of a JSON Filter (https://github.com/telekom/JSON-Filter).",
+  "$ref": "#/$defs/operator",
+  "$defs": {
+    "operator": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "and": { "$ref": "#/$defs/operatorList" },
+        "or": { "$ref": "#/$defs/operatorList" },
+        "eq": { "$ref": "#/$defs/comparison" },
+        "ne": { "$ref": "#/$defs/comparison" },
+        "lt": { "$ref": "#/$defs/comparison" },
+        "le": { "$ref": "#/$defs/comparison" },
+        "gt": { "$ref": "#/$defs/comparison" },
+        "ge": { "$ref": "#/$defs/comparison" },
+        "ct": { "$ref": "#/$defs/comparison" },
+        "nct": { "$ref": "#/$defs/comparison" },
+        "rx": { "$ref": "#/$defs/comparison" },
+        "in": { "$ref": "#/$defs/listComparison" },
+        "nin": { "$ref": "#/$defs/listComparison" }
+      },
+      "additionalProperties": false
+    },
+    "operatorList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/operator" }
+    },
+    "comparison": {
+      "type": "object",
+      "required": ["field", "value"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1, "description": "JSON-path to be evaluated." },
+        "value": { "$ref": "#/$defs/value" }
+      },
+      "additionalProperties": false
+    },
+    "listComparison": {
+      "$ref": "#/$defs/comparison",
+      "properties": { "value": { "type": "array" } }
+    },
+    "value": {
+      "description": "Expected value. null and objects are rejected by the library.",
+      "type": ["string", "number", "boolean", "array"],
+      "items": { "$ref": "#/$defs/value" }
+    }
+  }
+}

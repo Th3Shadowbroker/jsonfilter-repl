@@ -1,0 +1,5 @@
+advancedSelectionFilter:
+  and:
+    - eq:
+        field: "hello"
+        value: "world"
